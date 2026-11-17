@@ -1,0 +1,15 @@
+{
+  "name": "club-engineering-digital-twin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D digital twin of the club's Smart Mini-Factory and MHD Electrolysis Cell (single-file HTML build).",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/e2e.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "marked": "12.0.2",
+    "three": "0.170.0"
+  }
+}

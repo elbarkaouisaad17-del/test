@@ -1,0 +1,3229 @@
+{
+  "schema": 1,
+  "meta": {
+    "name": "Club Engineering Project",
+    "subtitle": "Smart Mini-Factory · MHD Electrolysis Cell",
+    "source": "mini_usine_simulation (3).html — 2D supervision simulation (v1)",
+    "created": "2026-11-17T23:03:05.199Z",
+    "updated": "2026-11-17T23:03:05.199Z"
+  },
+  "systems": [
+    {
+      "id": "power",
+      "name": "Shared Electrical Supply",
+      "short": "Shared 12 V supply",
+      "origin": [
+        0,
+        0,
+        -2.9
+      ],
+      "color": "#f2b705",
+      "description": "Mains-to-12 V DC supply chain taken from v1 (220 V → transformer 220:15 V → bridge rectifier → 10 000 µF filter → LM338-type 12 V regulator). It is the only element currently established as common to both installations. Two separate feeders (proposal) leave the 12 V bus: one per installation."
+    },
+    {
+      "id": "factory",
+      "name": "System A — Smart Mini-Factory",
+      "short": "Mini-factory",
+      "origin": [
+        -3.4,
+        0,
+        0.6
+      ],
+      "color": "#3987e5",
+      "description": "Automated mini production line from v1: boxes enter a conveyor, an ESP32-CAM inspects them, a cylinder rejects bad ones, a robotic arm loads accepted boxes onto two mobile robots that deliver them to a 6-place parking. Coordinated by a supervisor PC (Python controller) over MQTT, with an Arduino Opta running a ladder program."
+    },
+    {
+      "id": "mhd",
+      "name": "System B — MHD Electrolysis Cell",
+      "short": "MHD cell",
+      "origin": [
+        3.4,
+        0,
+        0.6
+      ],
+      "color": "#199e70",
+      "description": "Alkaline water electrolysis cell from v1 with permanent magnets placed so that the Lorentz force f = J × B acts on the electrolyte. Purpose: study whether magnetohydrodynamic stirring changes cell behaviour. Any efficiency effect is a hypothesis to be tested, not a result."
+    }
+  ],
+  "subsystems": [
+    {
+      "id": "pwr-ac",
+      "system": "power",
+      "name": "AC input & protection",
+      "description": "Mains connection, switch and slow-blow fuse."
+    },
+    {
+      "id": "pwr-conv",
+      "system": "power",
+      "name": "AC/DC conversion",
+      "description": "Transformer, bridge rectifier and filter capacitor."
+    },
+    {
+      "id": "pwr-reg",
+      "system": "power",
+      "name": "Regulation & distribution",
+      "description": "12 V regulation, 12 V bus, feeders and supply monitoring."
+    },
+    {
+      "id": "f-ctrl",
+      "system": "factory",
+      "name": "Supervision & control",
+      "description": "Supervisor PC (Python controller, dashboard), MQTT network, Arduino Opta PLC, local 12 V distribution."
+    },
+    {
+      "id": "f-conv",
+      "system": "factory",
+      "name": "Conveying",
+      "description": "Belt conveyor, infeed and conveyor ESP32 node."
+    },
+    {
+      "id": "f-insp",
+      "system": "factory",
+      "name": "Inspection & sorting",
+      "description": "ESP32-CAM inspection, presence detection, reject cylinder and reject bin."
+    },
+    {
+      "id": "f-hand",
+      "system": "factory",
+      "name": "Handling",
+      "description": "Robotic arm moving accepted boxes onto mobile robots."
+    },
+    {
+      "id": "f-log",
+      "system": "factory",
+      "name": "Logistics",
+      "description": "Two mobile robots, mapped lanes, home/charging position and parking/delivery area."
+    },
+    {
+      "id": "m-pwr",
+      "system": "mhd",
+      "name": "Cell power supply",
+      "description": "Fuse, emergency stop, 0.5–6 A current regulator and U/I sensing."
+    },
+    {
+      "id": "m-cell",
+      "system": "mhd",
+      "name": "Electrolysis cell",
+      "description": "Sealed tank, alkaline electrolyte, electrodes and diaphragm."
+    },
+    {
+      "id": "m-mag",
+      "system": "mhd",
+      "name": "Magnetic system",
+      "description": "Neodymium magnets: S in front, N behind the tank."
+    },
+    {
+      "id": "m-gas",
+      "system": "mhd",
+      "name": "Gas handling",
+      "description": "H₂ collection/storage line and O₂ vent line."
+    },
+    {
+      "id": "m-meas",
+      "system": "mhd",
+      "name": "Measurement & monitoring",
+      "description": "ESP32 node acquiring U, I, temperature and gas volume."
+    },
+    {
+      "id": "m-safe",
+      "system": "mhd",
+      "name": "Safety & ventilation",
+      "description": "Ventilation of the work area; H₂/O₂ separation; PPE."
+    }
+  ],
+  "components": [
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-panel",
+      "role": "power-panel",
+      "system": "power",
+      "subsystem": "pwr-reg",
+      "template": "panel",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rotY": 0,
+      "name": "Supply mounting panel",
+      "provenance": "assumption",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 shows the supply as a schematic only. The open training-panel layout is a visualisation choice.",
+      "function": "Holds the supply-chain components in one accessible place so they can be inspected and measured.",
+      "principle": "Mechanical support. Components are arranged left to right in the order energy flows through them.",
+      "specs": [
+        {
+          "k": "Board size",
+          "v": "≈ 2.0 × 0.8 m (visual layout)",
+          "tag": "prov"
+        },
+        {
+          "k": "Enclosure / IP rating",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Mounting & earthing",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-mains",
+      "role": "mains",
+      "system": "power",
+      "subsystem": "pwr-ac",
+      "template": "mains",
+      "pos": [
+        -0.85,
+        1.52,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "Mains input 220 V AC",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 power-chain stage 1 \"Secteur et protection\" and the \"Chute du secteur (170 V)\" test button.",
+      "function": "Brings AC energy from the building mains into the 12 V supply.",
+      "principle": "Single-phase sinusoidal supply. 220 V RMS corresponds to a peak of 220 × √2 ≈ 311 V.",
+      "specs": [
+        {
+          "k": "Nominal voltage",
+          "v": "220 V RMS",
+          "tag": "v1"
+        },
+        {
+          "k": "Frequency",
+          "v": "50 Hz",
+          "tag": "v1"
+        },
+        {
+          "k": "Peak voltage",
+          "v": "≈ 311 V",
+          "tag": "ref"
+        },
+        {
+          "k": "Sag test scenario",
+          "v": "170 V for 5 s",
+          "tag": "v1"
+        },
+        {
+          "k": "Inlet / plug type",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Protective earth",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-protect",
+      "role": "fuse",
+      "system": "power",
+      "subsystem": "pwr-ac",
+      "template": "fuse",
+      "pos": [
+        -0.6,
+        1.52,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "Main switch & slow-blow fuse",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 schematic: \"Interrupteur\" and \"Fusible 0,5 A T\" on the transformer primary.",
+      "function": "Isolates the supply and protects the transformer primary.",
+      "principle": "A time-delay (T) fuse tolerates the transformer inrush current but opens on a sustained overload. The switch provides manual isolation.",
+      "specs": [
+        {
+          "k": "Fuse rating",
+          "v": "0.5 A, time-delay (T)",
+          "tag": "v1"
+        },
+        {
+          "k": "Switch rating",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Fuse holder / breaking capacity",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-transformer",
+      "role": "transformer",
+      "system": "power",
+      "subsystem": "pwr-conv",
+      "template": "transformer",
+      "pos": [
+        -0.33,
+        1.52,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "Step-down transformer 220 : 15 V",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 stage 2 \"Transformateur abaisseur\", ratio 220:15, \"prévoir au moins 80 VA\".",
+      "function": "Lowers the mains voltage and isolates the installations galvanically from the mains.",
+      "principle": "Magnetic coupling between primary N1 and secondary N2: Vs ≈ Vp × N2/N1. Ratio 220:15 ≈ 14.7.",
+      "specs": [
+        {
+          "k": "Ratio",
+          "v": "220 V : 15 V",
+          "tag": "v1"
+        },
+        {
+          "k": "Secondary",
+          "v": "15 V RMS ≈ 21.2 V peak",
+          "tag": "ref"
+        },
+        {
+          "k": "Rated power",
+          "v": "≥ 80 VA for 12 V × 4 A with margin",
+          "tag": "v1"
+        },
+        {
+          "k": "Actual part",
+          "v": "To be selected",
+          "tag": "TBD"
+        },
+        {
+          "k": "Load regulation of real part",
+          "v": "To be checked on datasheet",
+          "tag": "TBV"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-bridge",
+      "role": "bridge",
+      "system": "power",
+      "subsystem": "pwr-conv",
+      "template": "bridge",
+      "pos": [
+        -0.07,
+        1.52,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "Bridge rectifier D1–D4",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 stage 3 \"Pont de diodes\": D1 & D4 conduct on the positive half-cycle, D2 & D3 on the negative.",
+      "function": "Converts the 15 V AC secondary into a full-wave rectified voltage.",
+      "principle": "Four diodes conduct two at a time. The output pulses at 100 Hz and loses about 2 × 0.7 V = 1.4 V across the conducting pair.",
+      "specs": [
+        {
+          "k": "Topology",
+          "v": "Full-wave bridge",
+          "tag": "v1"
+        },
+        {
+          "k": "Output pulse frequency",
+          "v": "100 Hz",
+          "tag": "ref"
+        },
+        {
+          "k": "Forward drop",
+          "v": "≈ 2 × 0.7 V = 1.4 V",
+          "tag": "v1"
+        },
+        {
+          "k": "Current rating",
+          "v": "To be defined (≥ total load + inrush)",
+          "tag": "TBD"
+        },
+        {
+          "k": "Part number",
+          "v": "To be selected",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-c1",
+      "role": "c1",
+      "system": "power",
+      "subsystem": "pwr-conv",
+      "template": "capacitor-big",
+      "pos": [
+        0.13,
+        1.52,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "Filter capacitor C1 10 000 µF",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 stage 4 \"Filtrage\": C1 10 000 µF / 35 V, ΔV ≈ I / (2·f·C).",
+      "function": "Smooths the rectified voltage into an unregulated DC voltage.",
+      "principle": "The capacitor charges at each rectified peak and supplies the load between peaks. Ripple ΔV ≈ I / (2·f·C): about 4 V at 4 A with 10 000 µF.",
+      "specs": [
+        {
+          "k": "Capacitance",
+          "v": "10 000 µF",
+          "tag": "v1"
+        },
+        {
+          "k": "Voltage rating",
+          "v": "35 V",
+          "tag": "v1"
+        },
+        {
+          "k": "Ripple at 4 A",
+          "v": "≈ 4 V (ideal formula)",
+          "tag": "v1"
+        },
+        {
+          "k": "Ripple current rating",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Bleeder resistor",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-reg",
+      "role": "regulator",
+      "system": "power",
+      "subsystem": "pwr-reg",
+      "template": "regulator",
+      "pos": [
+        0.36,
+        1.52,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "Linear regulator 12 V (LM338 type)",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 stage 5 \"Régulation\": LM338-type, 5 A, 12 V while input > ≈14.5 V, needs a heatsink.",
+      "function": "Delivers a fixed 12 V to the bus regardless of ripple and mains variations, within its limits.",
+      "principle": "Linear series regulation. Holds 12 V while its input stays above ≈ 14.5 V (≈ 2.5 V dropout in the v1 model). It dissipates (Vin − 12) × I as heat.",
+      "specs": [
+        {
+          "k": "Type",
+          "v": "Linear, LM338 class, 5 A",
+          "tag": "v1"
+        },
+        {
+          "k": "Output",
+          "v": "12 V",
+          "tag": "v1"
+        },
+        {
+          "k": "Minimum input",
+          "v": "≈ 14.5 V",
+          "tag": "v1"
+        },
+        {
+          "k": "Dissipation",
+          "v": "(Vin − 12) × I — see Shared supply panel",
+          "tag": "ref"
+        },
+        {
+          "k": "Heatsink thermal resistance",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-c2",
+      "role": "c2",
+      "system": "power",
+      "subsystem": "pwr-reg",
+      "template": "capacitor-small",
+      "pos": [
+        0.56,
+        1.52,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "Output capacitor C2 100 µF",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 schematic \"C2 100 µF\" after the regulator.",
+      "function": "Stabilises the regulator output and helps with fast load changes.",
+      "principle": "Local energy reservoir at the regulator output.",
+      "specs": [
+        {
+          "k": "Capacitance",
+          "v": "100 µF",
+          "tag": "v1"
+        },
+        {
+          "k": "Voltage rating",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-bus",
+      "role": "bus",
+      "system": "power",
+      "subsystem": "pwr-reg",
+      "template": "busbar",
+      "pos": [
+        0.8,
+        1.52,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "12 V DC bus",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 stage 6 \"Sortie 12 V DC\" and \"Bus 12 V DC vers ESP Conv, ESP32-CAM, Opta, robots\". MHD section: \"Alimentation depuis le bus 12 V\".",
+      "function": "Distributes the regulated 12 V. In v1 it feeds the factory modules and the MHD current regulator.",
+      "principle": "Each board steps down locally to 5 V or 3.3 V with its own regulator (v1).",
+      "specs": [
+        {
+          "k": "Voltage",
+          "v": "12 V DC",
+          "tag": "v1"
+        },
+        {
+          "k": "Design load",
+          "v": "Up to 4 A (v1 sizing)",
+          "tag": "v1"
+        },
+        {
+          "k": "Undervoltage alarm",
+          "v": "< 11.5 V",
+          "tag": "v1"
+        },
+        {
+          "k": "Capacity for BOTH installations",
+          "v": "Factory (v1 ≤ 4 A) + MHD (0.5–6 A) can exceed the 5 A regulator. Load budget needed.",
+          "tag": "TBV"
+        },
+        {
+          "k": "Terminals / conductor size",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-esp",
+      "role": "esp-power",
+      "system": "power",
+      "subsystem": "pwr-reg",
+      "template": "esp-power",
+      "pos": [
+        0.8,
+        1.2,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "ESP Power — supply monitoring",
+      "provenance": "original",
+      "cell": "cell-iot",
+      "status": "concept",
+      "evidence": "v1 module list \"ESP Power\" (U · I) and MQTT topic usine/power.",
+      "function": "Measures bus voltage and current, computes power and publishes them over MQTT.",
+      "principle": "An ESP32 samples a voltage and a current sensor; P = U × I. v1 publishes about every 2 s on usine/power.",
+      "specs": [
+        {
+          "k": "Quantities",
+          "v": "U, I, P",
+          "tag": "v1"
+        },
+        {
+          "k": "MQTT topic",
+          "v": "usine/power",
+          "tag": "v1"
+        },
+        {
+          "k": "Publish period",
+          "v": "2 s in the v1 simulation",
+          "tag": "v1"
+        },
+        {
+          "k": "Current sensor",
+          "v": "To be selected (shunt + ADC, Hall, INA2xx…)",
+          "tag": "TBD"
+        },
+        {
+          "k": "Accuracy / calibration",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-feedA",
+      "role": "feeder-a",
+      "system": "power",
+      "subsystem": "pwr-reg",
+      "template": "feeder",
+      "pos": [
+        0.66,
+        1.06,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "Feeder A → Mini-factory",
+      "provenance": "assumption",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 shows one 12 V bus feeding everything. A separately protected feeder per installation is a proposal.",
+      "function": "Carries 12 V from the shared bus to the mini-factory distribution block.",
+      "principle": "Dedicated protected outgoing line, so a fault in one installation does not take the other down.",
+      "specs": [
+        {
+          "k": "Protection",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Cable cross-section / length",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "pwr-feedB",
+      "role": "feeder-b",
+      "system": "power",
+      "subsystem": "pwr-reg",
+      "template": "feeder",
+      "pos": [
+        0.92,
+        1.06,
+        0.05
+      ],
+      "rotY": 0,
+      "name": "Feeder B → MHD cell",
+      "provenance": "assumption",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 MHD electrical team: \"Alimentation depuis le bus 12 V\". The dedicated feeder is a proposal.",
+      "function": "Carries 12 V from the shared bus to the MHD cell power supply.",
+      "principle": "Dedicated protected outgoing line feeding the MHD fuse, emergency stop and current regulator.",
+      "specs": [
+        {
+          "k": "Protection",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Cable cross-section / length",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-platform",
+      "role": "factory-platform",
+      "system": "factory",
+      "subsystem": "f-ctrl",
+      "template": "platform",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rotY": 0,
+      "name": "Factory base platform",
+      "provenance": "assumption",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 is a side view. A tabletop platform is assumed for the physical model.",
+      "function": "Carries the conveyor, arm, robots, lanes and parking at a working height.",
+      "principle": "Mechanical base. All factory positions in the twin are relative to it.",
+      "specs": [
+        {
+          "k": "Footprint",
+          "v": "≈ 2.6 × 1.4 m",
+          "tag": "prov"
+        },
+        {
+          "k": "Work height",
+          "v": "≈ 0.78 m",
+          "tag": "prov"
+        },
+        {
+          "k": "Material",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-pc",
+      "role": "pc",
+      "system": "factory",
+      "subsystem": "f-ctrl",
+      "template": "pc",
+      "pos": [
+        -1.95,
+        0,
+        0.95
+      ],
+      "rotY": 0,
+      "name": "Supervisor PC — controller & dashboard",
+      "provenance": "original",
+      "cell": "cell-soft",
+      "status": "concept",
+      "evidence": "v1 \"PC superviseur · Contrôleur Python · MQTT\", KPI cards and MQTT message log.",
+      "function": "Runs the coordination logic, exchanges MQTT messages with every module and shows the monitoring dashboard.",
+      "principle": "Event-driven coordination: it receives states (usine/robotN/etat, usine/ai/qualite…) and sends commands (usine/robotN/cmd, usine/coord).",
+      "specs": [
+        {
+          "k": "Controller software",
+          "v": "Python (simulated in v1)",
+          "tag": "v1"
+        },
+        {
+          "k": "Protocol",
+          "v": "MQTT",
+          "tag": "v1"
+        },
+        {
+          "k": "MQTT broker location",
+          "v": "Assumed on this PC",
+          "tag": "TBV"
+        },
+        {
+          "k": "Dashboard KPIs",
+          "v": "Produced, accepted, rejected, delivered, quality rate",
+          "tag": "v1"
+        },
+        {
+          "k": "Hardware / OS",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-net",
+      "role": "network",
+      "system": "factory",
+      "subsystem": "f-ctrl",
+      "template": "router",
+      "pos": [
+        -1.6,
+        0.75,
+        1.1
+      ],
+      "rotY": 0,
+      "name": "Wi-Fi access point",
+      "provenance": "assumption",
+      "cell": "cell-iot",
+      "status": "concept",
+      "evidence": "Not in v1. ESP32 MQTT clients need a wireless network, so one is assumed.",
+      "function": "Provides the wireless network used by the ESP32 modules to reach the MQTT broker.",
+      "principle": "Standard 2.4 GHz Wi-Fi infrastructure (ESP32 radios are 2.4 GHz).",
+      "specs": [
+        {
+          "k": "Band",
+          "v": "2.4 GHz (ESP32 requirement)",
+          "tag": "ref"
+        },
+        {
+          "k": "SSID / IP plan",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Use an existing network?",
+          "v": "To be decided",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-opta",
+      "role": "opta",
+      "system": "factory",
+      "subsystem": "f-ctrl",
+      "template": "opta",
+      "pos": [
+        -0.85,
+        0.78,
+        0.42
+      ],
+      "rotY": 0,
+      "name": "Arduino Opta PLC",
+      "provenance": "original",
+      "cell": "cell-auto",
+      "status": "concept",
+      "evidence": "v1 module \"Arduino Opta\" and panel \"Programme ladder (Arduino Opta)\" with rungs Convoyeur, Scan caméra, Vérin rejet, Bras.",
+      "function": "Executes the ladder program that sequences the conveyor, camera scan, reject cylinder and arm.",
+      "principle": "Cyclic PLC scan of ladder logic. Each rung energises an output when its conditions are true.",
+      "specs": [
+        {
+          "k": "Language",
+          "v": "Ladder (LD)",
+          "tag": "v1"
+        },
+        {
+          "k": "Rungs",
+          "v": "Convoyeur · Scan caméra · Vérin rejet · Bras",
+          "tag": "v1"
+        },
+        {
+          "k": "Supply",
+          "v": "12 V DC from factory bus",
+          "tag": "v1"
+        },
+        {
+          "k": "Variant (Lite / RS485 / WiFi)",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "I/O assignment",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Split of duties with ESP Conv",
+          "v": "Ambiguous in v1",
+          "tag": "TBV"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-dist",
+      "role": "factory-dist",
+      "system": "factory",
+      "subsystem": "f-ctrl",
+      "template": "terminal",
+      "pos": [
+        -1.15,
+        0.78,
+        0.56
+      ],
+      "rotY": 0,
+      "name": "Factory 12 V distribution block",
+      "provenance": "inferred",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 bus \"12 V DC vers ESP Conv, ESP32-CAM, Opta, robots\" implies a local distribution point.",
+      "function": "Splits feeder A into protected branches for the factory modules.",
+      "principle": "Terminal block with per-branch protection (to be defined).",
+      "specs": [
+        {
+          "k": "Branches",
+          "v": "Opta, ESP Conv, ESP32-CAM, arm, robot charging (to confirm)",
+          "tag": "TBV"
+        },
+        {
+          "k": "Branch protection",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-conveyor",
+      "role": "conveyor",
+      "system": "factory",
+      "subsystem": "f-conv",
+      "template": "conveyor",
+      "pos": [
+        -0.4,
+        0.78,
+        -0.25
+      ],
+      "rotY": 0,
+      "name": "Belt conveyor",
+      "provenance": "original",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 side view \"Convoyeur · ESP Conv\" and ladder rung \"Convoyeur\".",
+      "function": "Moves boxes from the infeed through inspection to the arm pick-up point.",
+      "principle": "Motor-driven belt. In v1 the belt stops while the camera scans and slows down when the 12 V bus is in undervoltage.",
+      "specs": [
+        {
+          "k": "Length",
+          "v": "≈ 1.3 m",
+          "tag": "prov"
+        },
+        {
+          "k": "Belt width",
+          "v": "≈ 0.16 m",
+          "tag": "prov"
+        },
+        {
+          "k": "Belt speed",
+          "v": "To be defined (v1 speed is arbitrary)",
+          "tag": "TBD"
+        },
+        {
+          "k": "Drive motor & driver",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Stop at inspection",
+          "v": "Yes, during scan",
+          "tag": "v1"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-espconv",
+      "role": "esp-conv",
+      "system": "factory",
+      "subsystem": "f-conv",
+      "template": "esp32",
+      "pos": [
+        -1.12,
+        0.78,
+        -0.07
+      ],
+      "rotY": 0,
+      "name": "ESP Conv — conveyor node",
+      "provenance": "original",
+      "cell": "cell-iot",
+      "status": "concept",
+      "evidence": "v1 module list \"ESP Conv\" (running / stopped). v1 draws no MQTT link to it.",
+      "function": "ESP32 module attached to the conveyor; reports conveyor state.",
+      "principle": "Wi-Fi microcontroller node. Its exact role versus the Opta is not defined in v1.",
+      "specs": [
+        {
+          "k": "Board",
+          "v": "ESP32",
+          "tag": "v1"
+        },
+        {
+          "k": "Responsibilities vs Opta",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "MQTT topics",
+          "v": "usine/conv/* (to confirm)",
+          "tag": "TBV"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-infeed",
+      "role": "infeed",
+      "system": "factory",
+      "subsystem": "f-conv",
+      "template": "infeed",
+      "pos": [
+        -0.99,
+        0.78,
+        -0.25
+      ],
+      "rotY": 0,
+      "name": "Infeed / box entry",
+      "provenance": "inferred",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 creates a box at the conveyor start every 3.2 s when the entry is free and publishes usine/conv/entree.",
+      "function": "Point where boxes enter the line.",
+      "principle": "A new box is admitted only when the previous one has moved away from the entry.",
+      "specs": [
+        {
+          "k": "Feeding method",
+          "v": "Manual or automatic — to be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Entry detection",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "v1 cycle",
+          "v": "3.2 s (simulation parameter)",
+          "tag": "v1"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-cam",
+      "role": "camera",
+      "system": "factory",
+      "subsystem": "f-insp",
+      "template": "camera-gantry",
+      "pos": [
+        -0.47,
+        0.78,
+        -0.25
+      ],
+      "rotY": 0,
+      "name": "ESP32-CAM inspection station",
+      "provenance": "original",
+      "cell": "cell-robot",
+      "status": "concept",
+      "evidence": "v1 gantry with \"ESP32-CAM\", ACCEPTÉ / REJETÉ display, topics usine/ai/capture and usine/ai/qualite.",
+      "function": "Takes an image of each box at the inspection point and returns an accept / reject decision.",
+      "principle": "v1 sequence: capture → analysis (≈ 1.3 s) → decision. In v1 the decision is RANDOM (15 % rejects). No vision algorithm exists yet.",
+      "specs": [
+        {
+          "k": "Camera module",
+          "v": "ESP32-CAM",
+          "tag": "v1"
+        },
+        {
+          "k": "Topics",
+          "v": "usine/ai/capture · usine/ai/qualite",
+          "tag": "v1"
+        },
+        {
+          "k": "Inspection criteria",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Where the analysis runs",
+          "v": "On board or on PC — to be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Lighting",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "v1 reject rate",
+          "v": "15 % random (simulation only)",
+          "tag": "v1"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-presence",
+      "role": "presence",
+      "system": "factory",
+      "subsystem": "f-insp",
+      "template": "sensor",
+      "pos": [
+        -0.53,
+        0.78,
+        -0.37
+      ],
+      "rotY": 0,
+      "name": "Inspection presence sensor",
+      "provenance": "inferred",
+      "cell": "cell-auto",
+      "status": "concept",
+      "evidence": "v1 stops each box exactly under the camera, which requires detecting it at the inspection point.",
+      "function": "Detects that a box has arrived under the camera so the belt can stop and the scan can start.",
+      "principle": "Through-beam or reflective detection across the belt (type to be defined).",
+      "specs": [
+        {
+          "k": "Sensor type",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Connected to",
+          "v": "Opta input (assumed)",
+          "tag": "TBV"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-reject",
+      "role": "reject",
+      "system": "factory",
+      "subsystem": "f-insp",
+      "template": "actuator",
+      "pos": [
+        -0.36,
+        0.78,
+        -0.08
+      ],
+      "rotY": 0,
+      "name": "Reject cylinder (Vérin 1)",
+      "provenance": "original",
+      "cell": "cell-auto",
+      "status": "concept",
+      "evidence": "v1 \"Vérin rejet\" rung and command usine/conv/verin1 {\"cmd\":\"pousser\"}.",
+      "function": "Pushes rejected boxes off the belt into the reject bin.",
+      "principle": "Triggered after a \"rejete\" decision through the Opta rung \"Vérin rejet\".",
+      "specs": [
+        {
+          "k": "Actuator type",
+          "v": "Pneumatic, electric or servo — to be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Stroke / force",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Stroke time",
+          "v": "≈ 0.9 s in v1 (simulation)",
+          "tag": "v1"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-bin",
+      "role": "bin",
+      "system": "factory",
+      "subsystem": "f-insp",
+      "template": "bin",
+      "pos": [
+        -0.36,
+        0.78,
+        -0.55
+      ],
+      "rotY": 0,
+      "name": "Reject bin",
+      "provenance": "original",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 red box labelled \"Rejets\" under the reject cylinder.",
+      "function": "Collects rejected boxes.",
+      "principle": "Passive container.",
+      "specs": [
+        {
+          "k": "Capacity",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Full detection",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-arm",
+      "role": "arm",
+      "system": "factory",
+      "subsystem": "f-hand",
+      "template": "arm",
+      "pos": [
+        0.4,
+        0.78,
+        0
+      ],
+      "rotY": 0,
+      "name": "Robotic arm (pick & place)",
+      "provenance": "original",
+      "cell": "cell-robot",
+      "status": "concept",
+      "evidence": "v1 \"Bras robotisé\": 2 equal links with inverse kinematics; sequence pick → grab → carry → release → home.",
+      "function": "Picks accepted boxes at the end of the conveyor and places them on a ready mobile robot.",
+      "principle": "Two-link inverse kinematics. The 3D model adds a base rotation so it can reach both sides; the real number of axes is open.",
+      "specs": [
+        {
+          "k": "Degrees of freedom",
+          "v": "To be defined (v1 draws 2 links)",
+          "tag": "TBD"
+        },
+        {
+          "k": "Link lengths",
+          "v": "Equal in v1 (L1 = L2); absolute values to be defined",
+          "tag": "v1"
+        },
+        {
+          "k": "Gripper",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Actuators",
+          "v": "Servos / steppers — to be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Payload",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Cycle time",
+          "v": "≈ 3.3 s in v1 (simulation)",
+          "tag": "v1"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-r1",
+      "role": "robot1",
+      "system": "factory",
+      "subsystem": "f-log",
+      "template": "robot",
+      "pos": [
+        0.52,
+        0.78,
+        0.22
+      ],
+      "rotY": 0,
+      "name": "Mobile robot R1 (ESP Robot 1)",
+      "provenance": "original",
+      "cell": "cell-robot",
+      "status": "concept",
+      "evidence": "v1 robot R1, module \"ESP Robot 1\", topics usine/robot1/cmd and usine/robot1/etat.",
+      "function": "Carries a box from the arm to its parking lane and comes back.",
+      "principle": "States Ready → Loading → En route → Drop → Return. Battery drains while moving and recharges while waiting (v1).",
+      "specs": [
+        {
+          "k": "Controller",
+          "v": "ESP32 (\"ESP Robot 1\")",
+          "tag": "v1"
+        },
+        {
+          "k": "Topics",
+          "v": "usine/robot1/cmd · usine/robot1/etat",
+          "tag": "v1"
+        },
+        {
+          "k": "Lane",
+          "v": "Lane 1",
+          "tag": "v1"
+        },
+        {
+          "k": "Drive / chassis",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Navigation sensors",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Battery",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-r2",
+      "role": "robot2",
+      "system": "factory",
+      "subsystem": "f-log",
+      "template": "robot",
+      "pos": [
+        0.52,
+        0.78,
+        0.46
+      ],
+      "rotY": 0,
+      "name": "Mobile robot R2 (ESP Robot 2)",
+      "provenance": "original",
+      "cell": "cell-robot",
+      "status": "concept",
+      "evidence": "v1 robot R2, module \"ESP Robot 2\", topics usine/robot2/cmd and usine/robot2/etat.",
+      "function": "Carries a box from the arm to its parking lane and comes back.",
+      "principle": "Same as R1. The controller picks the ready robot with fewer deliveries (v1 coordination rule).",
+      "specs": [
+        {
+          "k": "Controller",
+          "v": "ESP32 (\"ESP Robot 2\")",
+          "tag": "v1"
+        },
+        {
+          "k": "Topics",
+          "v": "usine/robot2/cmd · usine/robot2/etat",
+          "tag": "v1"
+        },
+        {
+          "k": "Lane",
+          "v": "Lane 2",
+          "tag": "v1"
+        },
+        {
+          "k": "Drive / chassis",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Navigation sensors",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Battery",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-dock",
+      "role": "dock",
+      "system": "factory",
+      "subsystem": "f-log",
+      "template": "dock",
+      "pos": [
+        0.36,
+        0.78,
+        0.34
+      ],
+      "rotY": 0,
+      "name": "Robot home & charging point",
+      "provenance": "inferred",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "In v1 the robot battery recharges while the robot waits at the loading position.",
+      "function": "Parks the robots under the arm and recharges them between deliveries.",
+      "principle": "Charging method (contacts, connector, inductive) not defined.",
+      "specs": [
+        {
+          "k": "Charging method",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Charge current",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-lanes",
+      "role": "lanes",
+      "system": "factory",
+      "subsystem": "f-log",
+      "template": "lanes",
+      "pos": [
+        0.86,
+        0.78,
+        0.34
+      ],
+      "rotY": 0,
+      "name": "Mapped lanes",
+      "provenance": "original",
+      "cell": "cell-robot",
+      "status": "concept",
+      "evidence": "v1 dashed lines labelled \"voies cartographiées\".",
+      "function": "Fixed paths between the loading position and the parking.",
+      "principle": "Each robot follows its own lane. The guidance method is not defined.",
+      "specs": [
+        {
+          "k": "Number of lanes",
+          "v": "2",
+          "tag": "v1"
+        },
+        {
+          "k": "Guidance (line, tags, odometry…)",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "f-parking",
+      "role": "parking",
+      "system": "factory",
+      "subsystem": "f-log",
+      "template": "parking",
+      "pos": [
+        1,
+        0.78,
+        0.34
+      ],
+      "rotY": 0,
+      "name": "Parking / delivery area",
+      "provenance": "original",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 \"Parking · n / 6\", alert \"Parking plein : évacuation\", topic usine/parking.",
+      "function": "Receives delivered boxes: 2 lanes × 3 places.",
+      "principle": "Robots fill the farthest free place first. When all 6 places are full, the area is evacuated (v1).",
+      "specs": [
+        {
+          "k": "Capacity",
+          "v": "6 places (2 × 3)",
+          "tag": "v1"
+        },
+        {
+          "k": "Evacuation method",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Topic",
+          "v": "usine/parking",
+          "tag": "v1"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-bench",
+      "role": "mhd-bench",
+      "system": "mhd",
+      "subsystem": "m-safe",
+      "template": "bench",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "rotY": 0,
+      "name": "Laboratory bench",
+      "provenance": "assumption",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "Not in v1. A chemical-resistant bench is assumed.",
+      "function": "Work surface for the cell, its supply and its instruments.",
+      "principle": "Mechanical support; surface must resist alkaline spills.",
+      "specs": [
+        {
+          "k": "Footprint",
+          "v": "≈ 1.8 × 0.9 m",
+          "tag": "prov"
+        },
+        {
+          "k": "Surface material",
+          "v": "Alkali resistant — to be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-hood",
+      "role": "hood",
+      "system": "mhd",
+      "subsystem": "m-safe",
+      "template": "hood",
+      "pos": [
+        0,
+        0.9,
+        -0.22
+      ],
+      "rotY": 0,
+      "name": "Ventilation hood",
+      "provenance": "inferred",
+      "cell": "cell-chem",
+      "status": "concept",
+      "evidence": "v1 safety notes: \"ventiler, aucune étincelle\"; chemistry team: \"ventilation\".",
+      "function": "Removes released gases (vented O₂, any H₂ leak) from the work area.",
+      "principle": "Forced extraction keeps any H₂ well below its lower flammability limit.",
+      "specs": [
+        {
+          "k": "H₂ flammability range in air",
+          "v": "4 – 75 %",
+          "tag": "ref"
+        },
+        {
+          "k": "Extraction flow",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Form (hood, fan, open room)",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-fuse",
+      "role": "mhd-fuse",
+      "system": "mhd",
+      "subsystem": "m-pwr",
+      "template": "fuse-small",
+      "pos": [
+        -0.78,
+        0.9,
+        0.04
+      ],
+      "rotY": 0,
+      "name": "Cell fuse",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 electrical team: \"fusible\".",
+      "function": "Protects the cell supply line.",
+      "principle": "Opens on overcurrent above the regulator range.",
+      "specs": [
+        {
+          "k": "Rating",
+          "v": "To be defined (> 6 A max setpoint)",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-estop",
+      "role": "estop",
+      "system": "mhd",
+      "subsystem": "m-pwr",
+      "template": "estop",
+      "pos": [
+        -0.78,
+        0.9,
+        0.27
+      ],
+      "rotY": 0,
+      "name": "Emergency stop",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 electrical team: \"arrêt d'urgence\".",
+      "function": "Cuts the cell current immediately.",
+      "principle": "Latching mushroom push-button breaking the supply circuit.",
+      "specs": [
+        {
+          "k": "Type",
+          "v": "Latching mushroom button",
+          "tag": "TBV"
+        },
+        {
+          "k": "Contact rating",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-ccreg",
+      "role": "cc-regulator",
+      "system": "mhd",
+      "subsystem": "m-pwr",
+      "template": "cc-regulator",
+      "pos": [
+        -0.54,
+        0.9,
+        0.12
+      ],
+      "rotY": 0,
+      "name": "Current regulator 0.5 – 6 A",
+      "provenance": "original",
+      "cell": "cell-power",
+      "status": "concept",
+      "evidence": "v1 \"Régulateur de courant\", slider 0.5 – 6 A, fed from the 12 V bus.",
+      "function": "Imposes a constant current through the cell.",
+      "principle": "Constant-current control: the cell voltage settles wherever the electrochemistry puts it.",
+      "specs": [
+        {
+          "k": "Range",
+          "v": "0.5 – 6 A",
+          "tag": "v1"
+        },
+        {
+          "k": "Input",
+          "v": "12 V bus",
+          "tag": "v1"
+        },
+        {
+          "k": "Topology",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Dissipation if linear",
+          "v": "≈ (12 − Ucell) × I, up to ≈ 60 W at 6 A — a buck CC converter avoids it",
+          "tag": "TBV"
+        },
+        {
+          "k": "Setpoint control",
+          "v": "Manual or ESP32 — to be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-uisense",
+      "role": "ui-sense",
+      "system": "mhd",
+      "subsystem": "m-meas",
+      "template": "sensor-module",
+      "pos": [
+        -0.3,
+        0.9,
+        0.28
+      ],
+      "rotY": 0,
+      "name": "Voltage & current sensing",
+      "provenance": "original",
+      "cell": "cell-iot",
+      "status": "concept",
+      "evidence": "v1 sensors team: \"Mesure de U, I\".",
+      "function": "Measures cell voltage U and cell current I.",
+      "principle": "U measured across the electrodes; I through a shunt or Hall sensor (to be defined).",
+      "specs": [
+        {
+          "k": "Sensor",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Accuracy needed",
+          "v": "Must resolve a few % change of U",
+          "tag": "TBV"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-tank",
+      "role": "tank",
+      "system": "mhd",
+      "subsystem": "m-cell",
+      "template": "tank",
+      "pos": [
+        0,
+        0.9,
+        0.02
+      ],
+      "rotY": 0,
+      "name": "Sealed electrolysis tank",
+      "provenance": "original",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 \"Cuve étanche\", tank cross-section with H₂ and O₂ outlets.",
+      "function": "Contains the electrolyte, electrodes and diaphragm, and channels the gases to their outlets.",
+      "principle": "Two compartments separated by the diaphragm; each has its own gas outlet.",
+      "specs": [
+        {
+          "k": "Dimensions",
+          "v": "≈ 0.26 × 0.20 × 0.14 m",
+          "tag": "prov"
+        },
+        {
+          "k": "Material",
+          "v": "Must resist 20 – 30 % KOH/NaOH — to be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Volume",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Lid / seals",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-electrolyte",
+      "role": "electrolyte",
+      "system": "mhd",
+      "subsystem": "m-cell",
+      "template": "electrolyte",
+      "pos": [
+        0,
+        0.9,
+        0.02
+      ],
+      "rotY": 0,
+      "name": "Electrolyte (KOH or NaOH 20 – 30 %)",
+      "provenance": "original",
+      "cell": "cell-chem",
+      "status": "concept",
+      "evidence": "v1 \"Solution de KOH ou NaOH à 20-30 %. Pas de sel de cuisine\".",
+      "function": "Conducts the ionic current between the electrodes.",
+      "principle": "Alkaline solution: OH⁻ ions carry the current. Table salt is excluded because chloride would produce toxic chlorine (v1).",
+      "specs": [
+        {
+          "k": "Type",
+          "v": "KOH or NaOH",
+          "tag": "v1"
+        },
+        {
+          "k": "Concentration",
+          "v": "20 – 30 %",
+          "tag": "v1"
+        },
+        {
+          "k": "Volume",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Handling",
+          "v": "Gloves and goggles",
+          "tag": "v1"
+        },
+        {
+          "k": "Operating temperature",
+          "v": "To be measured",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-cathode",
+      "role": "cathode",
+      "system": "mhd",
+      "subsystem": "m-cell",
+      "template": "electrode",
+      "pos": [
+        -0.08,
+        0.9,
+        0.02
+      ],
+      "rotY": 0,
+      "name": "Cathode (−) — H₂ side",
+      "provenance": "original",
+      "cell": "cell-chem",
+      "status": "concept",
+      "evidence": "v1 \"Cathode (−) : 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻\".",
+      "function": "Electrode where hydrogen is produced.",
+      "principle": "2 H₂O + 2 e⁻ → H₂ + 2 OH⁻",
+      "specs": [
+        {
+          "k": "Material",
+          "v": "Nickel or stainless steel",
+          "tag": "v1"
+        },
+        {
+          "k": "Active area",
+          "v": "To be defined (v1 illustrative model used 20 cm²)",
+          "tag": "TBD"
+        },
+        {
+          "k": "Gap to anode",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-anode",
+      "role": "anode",
+      "system": "mhd",
+      "subsystem": "m-cell",
+      "template": "electrode",
+      "pos": [
+        0.08,
+        0.9,
+        0.02
+      ],
+      "rotY": 0,
+      "name": "Anode (+) — O₂ side",
+      "provenance": "original",
+      "cell": "cell-chem",
+      "status": "concept",
+      "evidence": "v1 \"Anode (+) : 4 OH⁻ → O₂ + 2 H₂O + 4 e⁻\".",
+      "function": "Electrode where oxygen is produced.",
+      "principle": "4 OH⁻ → O₂ + 2 H₂O + 4 e⁻",
+      "specs": [
+        {
+          "k": "Material",
+          "v": "Nickel or stainless steel",
+          "tag": "v1"
+        },
+        {
+          "k": "Active area",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-diaphragm",
+      "role": "diaphragm",
+      "system": "mhd",
+      "subsystem": "m-cell",
+      "template": "diaphragm",
+      "pos": [
+        0,
+        0.9,
+        0.02
+      ],
+      "rotY": 0,
+      "name": "Diaphragm / separator",
+      "provenance": "original",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 \"diaphragme\" between the compartments; safety: \"séparer H₂ et O₂ par un diaphragme\".",
+      "function": "Keeps H₂ and O₂ apart while letting ions through.",
+      "principle": "Porous, ion-permeable separator.",
+      "specs": [
+        {
+          "k": "Material",
+          "v": "To be defined (must resist the electrolyte)",
+          "tag": "TBD"
+        },
+        {
+          "k": "Mounting / sealing",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-magN",
+      "role": "magnet-n",
+      "system": "mhd",
+      "subsystem": "m-mag",
+      "template": "magnet",
+      "pos": [
+        0,
+        0.9,
+        -0.071
+      ],
+      "rotY": 0,
+      "pole": "N",
+      "name": "Magnet — N pole (behind tank)",
+      "provenance": "original",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 \"Disposition des aimants\": N (arrière), neodymium, no contact with the electrolyte.",
+      "function": "Creates, with the S magnet, a magnetic field B across the electrolyte.",
+      "principle": "With S in front and N behind, B points towards the front. With the ionic current J from anode to cathode, f = J × B points upward (v1). Swapping the magnets reverses f.",
+      "specs": [
+        {
+          "k": "Type",
+          "v": "Neodymium (NdFeB)",
+          "tag": "v1"
+        },
+        {
+          "k": "Field at the electrodes",
+          "v": "Must be measured (v1 slider 0 – 0.5 T was illustrative)",
+          "tag": "TBV"
+        },
+        {
+          "k": "Size / grade",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Effect on efficiency",
+          "v": "Hypothesis under test — not validated",
+          "tag": "TBV"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-magS",
+      "role": "magnet-s",
+      "system": "mhd",
+      "subsystem": "m-mag",
+      "template": "magnet",
+      "pos": [
+        0,
+        0.9,
+        0.111
+      ],
+      "rotY": 0,
+      "pole": "S",
+      "name": "Magnet — S pole (in front of tank)",
+      "provenance": "original",
+      "cell": "cell-mech",
+      "status": "concept",
+      "evidence": "v1 \"Disposition des aimants\": S (avant).",
+      "function": "Second pole of the magnetic circuit across the tank.",
+      "principle": "See N magnet. Field lines run from the N face to the S face through the electrolyte.",
+      "specs": [
+        {
+          "k": "Type",
+          "v": "Neodymium (NdFeB)",
+          "tag": "v1"
+        },
+        {
+          "k": "Size / grade",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Fixture",
+          "v": "To be designed — no electrolyte contact",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-h2store",
+      "role": "h2-store",
+      "system": "mhd",
+      "subsystem": "m-gas",
+      "template": "gas-collector",
+      "pos": [
+        -0.38,
+        0.9,
+        -0.14
+      ],
+      "rotY": 0,
+      "name": "H₂ collection & volume measurement",
+      "provenance": "original",
+      "cell": "cell-chem",
+      "status": "concept",
+      "evidence": "v1 \"H₂ → stockage\", sensors team \"volume de gaz\", chemistry team \"stockage de l'H₂\".",
+      "function": "Collects the hydrogen and lets its volume be measured.",
+      "principle": "Displayed level = theoretical Faraday volume in this twin (no measurement yet).",
+      "specs": [
+        {
+          "k": "Storage method",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Volume measurement method",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Safety",
+          "v": "H₂ flammable 4 – 75 % in air",
+          "tag": "ref"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-o2vent",
+      "role": "o2-vent",
+      "system": "mhd",
+      "subsystem": "m-gas",
+      "template": "vent",
+      "pos": [
+        0.24,
+        0.9,
+        -0.2
+      ],
+      "rotY": 0,
+      "name": "O₂ vent line",
+      "provenance": "original",
+      "cell": "cell-chem",
+      "status": "concept",
+      "evidence": "v1 \"O₂ → évent\".",
+      "function": "Releases the oxygen safely into the extraction.",
+      "principle": "Separate line from the anode compartment to the ventilation.",
+      "specs": [
+        {
+          "k": "Tube material",
+          "v": "To be defined",
+          "tag": "TBD"
+        },
+        {
+          "k": "Flame / spark precautions",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-temp",
+      "role": "temp-probe",
+      "system": "mhd",
+      "subsystem": "m-meas",
+      "template": "probe",
+      "pos": [
+        0.045,
+        0.9,
+        -0.025
+      ],
+      "rotY": 0,
+      "name": "Electrolyte temperature probe",
+      "provenance": "original",
+      "cell": "cell-iot",
+      "status": "concept",
+      "evidence": "v1 sensors team: \"Mesure de … température\".",
+      "function": "Measures electrolyte temperature (voltage and gas volume depend on it).",
+      "principle": "Sheathed probe immersed in the electrolyte (type to be defined).",
+      "specs": [
+        {
+          "k": "Sensor type",
+          "v": "To be defined (alkali-resistant sheath)",
+          "tag": "TBD"
+        },
+        {
+          "k": "Range / accuracy",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    },
+    {
+      "notes": "",
+      "docs": [],
+      "color": "",
+      "scale": 1,
+      "id": "m-esp",
+      "role": "mhd-esp",
+      "system": "mhd",
+      "subsystem": "m-meas",
+      "template": "esp-node",
+      "pos": [
+        0.5,
+        0.9,
+        0.18
+      ],
+      "rotY": 0,
+      "name": "ESP32 measurement node (MHD)",
+      "provenance": "original",
+      "cell": "cell-iot",
+      "status": "concept",
+      "evidence": "v1 sensors & ESP team: measure U, I, T, gas volume and send them over MQTT on usine/h2/cellule.",
+      "function": "Acquires the cell measurements and publishes them.",
+      "principle": "ESP32 with analogue / digital sensor inputs; MQTT publication.",
+      "specs": [
+        {
+          "k": "MQTT topic (v1)",
+          "v": "usine/h2/cellule",
+          "tag": "v1"
+        },
+        {
+          "k": "Broker & dashboard for MHD data",
+          "v": "To be defined — independent from the factory process",
+          "tag": "TBD"
+        },
+        {
+          "k": "Sampling period",
+          "v": "To be defined",
+          "tag": "TBD"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "L001",
+      "from": "pwr-mains",
+      "to": "pwr-protect",
+      "kind": "power",
+      "label": "220 V AC",
+      "status": "v1"
+    },
+    {
+      "id": "L002",
+      "from": "pwr-protect",
+      "to": "pwr-transformer",
+      "kind": "power",
+      "label": "Primary",
+      "status": "v1"
+    },
+    {
+      "id": "L003",
+      "from": "pwr-transformer",
+      "to": "pwr-bridge",
+      "kind": "power",
+      "label": "15 V AC",
+      "status": "v1"
+    },
+    {
+      "id": "L004",
+      "from": "pwr-bridge",
+      "to": "pwr-c1",
+      "kind": "power",
+      "label": "Rectified",
+      "status": "v1"
+    },
+    {
+      "id": "L005",
+      "from": "pwr-c1",
+      "to": "pwr-reg",
+      "kind": "power",
+      "label": "Unregulated DC",
+      "status": "v1"
+    },
+    {
+      "id": "L006",
+      "from": "pwr-reg",
+      "to": "pwr-c2",
+      "kind": "power",
+      "label": "12 V",
+      "status": "v1"
+    },
+    {
+      "id": "L007",
+      "from": "pwr-c2",
+      "to": "pwr-bus",
+      "kind": "power",
+      "label": "12 V DC",
+      "status": "v1"
+    },
+    {
+      "id": "L008",
+      "from": "pwr-bus",
+      "to": "pwr-esp",
+      "kind": "signal",
+      "label": "U / I measurement",
+      "status": "v1"
+    },
+    {
+      "id": "L009",
+      "from": "pwr-bus",
+      "to": "pwr-feedA",
+      "kind": "power",
+      "label": "12 V",
+      "status": "assumed"
+    },
+    {
+      "id": "L010",
+      "from": "pwr-bus",
+      "to": "pwr-feedB",
+      "kind": "power",
+      "label": "12 V",
+      "status": "assumed"
+    },
+    {
+      "id": "L011",
+      "from": "pwr-feedA",
+      "to": "f-dist",
+      "kind": "power",
+      "label": "Feeder A — 12 V DC",
+      "status": "assumed"
+    },
+    {
+      "id": "L012",
+      "from": "pwr-feedB",
+      "to": "m-fuse",
+      "kind": "power",
+      "label": "Feeder B — 12 V DC",
+      "status": "v1"
+    },
+    {
+      "id": "L013",
+      "from": "f-dist",
+      "to": "f-opta",
+      "kind": "power",
+      "label": "12 V",
+      "status": "v1"
+    },
+    {
+      "id": "L014",
+      "from": "f-dist",
+      "to": "f-espconv",
+      "kind": "power",
+      "label": "12 V",
+      "status": "v1"
+    },
+    {
+      "id": "L015",
+      "from": "f-dist",
+      "to": "f-cam",
+      "kind": "power",
+      "label": "12 V → 5 V",
+      "status": "v1"
+    },
+    {
+      "id": "L016",
+      "from": "f-dist",
+      "to": "f-arm",
+      "kind": "power",
+      "label": "Arm actuators",
+      "status": "assumed"
+    },
+    {
+      "id": "L017",
+      "from": "f-dist",
+      "to": "f-dock",
+      "kind": "power",
+      "label": "Robot charging",
+      "status": "assumed"
+    },
+    {
+      "id": "L018",
+      "from": "f-pc",
+      "to": "pwr-esp",
+      "kind": "data",
+      "label": "usine/power",
+      "status": "v1"
+    },
+    {
+      "id": "L019",
+      "from": "f-pc",
+      "to": "f-cam",
+      "kind": "data",
+      "label": "usine/ai/capture · usine/ai/qualite",
+      "status": "v1"
+    },
+    {
+      "id": "L020",
+      "from": "f-pc",
+      "to": "f-opta",
+      "kind": "data",
+      "label": "usine/controleur · usine/conv/*",
+      "status": "v1"
+    },
+    {
+      "id": "L021",
+      "from": "f-pc",
+      "to": "f-arm",
+      "kind": "data",
+      "label": "Arm link (v1 drawing)",
+      "status": "v1"
+    },
+    {
+      "id": "L022",
+      "from": "f-pc",
+      "to": "f-r1",
+      "kind": "data",
+      "label": "usine/robot1/cmd · etat",
+      "status": "v1"
+    },
+    {
+      "id": "L023",
+      "from": "f-pc",
+      "to": "f-r2",
+      "kind": "data",
+      "label": "usine/robot2/cmd · etat",
+      "status": "v1"
+    },
+    {
+      "id": "L024",
+      "from": "f-pc",
+      "to": "f-parking",
+      "kind": "data",
+      "label": "usine/parking",
+      "status": "v1"
+    },
+    {
+      "id": "L025",
+      "from": "f-pc",
+      "to": "f-espconv",
+      "kind": "data",
+      "label": "MQTT (not drawn in v1)",
+      "status": "assumed"
+    },
+    {
+      "id": "L026",
+      "from": "f-pc",
+      "to": "f-net",
+      "kind": "data",
+      "label": "LAN",
+      "status": "assumed"
+    },
+    {
+      "id": "L027",
+      "from": "f-r1",
+      "to": "f-r2",
+      "kind": "data",
+      "label": "R1 ↔ R2 coordination (v1 drawing)",
+      "status": "v1"
+    },
+    {
+      "id": "L028",
+      "from": "f-opta",
+      "to": "f-conveyor",
+      "kind": "signal",
+      "label": "Rung: Convoyeur",
+      "status": "v1"
+    },
+    {
+      "id": "L029",
+      "from": "f-opta",
+      "to": "f-reject",
+      "kind": "signal",
+      "label": "Rung: Vérin rejet",
+      "status": "v1"
+    },
+    {
+      "id": "L030",
+      "from": "f-opta",
+      "to": "f-arm",
+      "kind": "signal",
+      "label": "Rung: Bras",
+      "status": "v1"
+    },
+    {
+      "id": "L031",
+      "from": "f-opta",
+      "to": "f-cam",
+      "kind": "signal",
+      "label": "Rung: Scan caméra (link type TBD)",
+      "status": "v1"
+    },
+    {
+      "id": "L032",
+      "from": "f-presence",
+      "to": "f-opta",
+      "kind": "signal",
+      "label": "Box present",
+      "status": "assumed"
+    },
+    {
+      "id": "L033",
+      "from": "f-espconv",
+      "to": "f-conveyor",
+      "kind": "signal",
+      "label": "Conveyor node",
+      "status": "v1"
+    },
+    {
+      "id": "L034",
+      "from": "m-fuse",
+      "to": "m-estop",
+      "kind": "power",
+      "label": "12 V",
+      "status": "v1"
+    },
+    {
+      "id": "L035",
+      "from": "m-estop",
+      "to": "m-ccreg",
+      "kind": "power",
+      "label": "12 V",
+      "status": "v1"
+    },
+    {
+      "id": "L036",
+      "from": "m-ccreg",
+      "to": "m-uisense",
+      "kind": "power",
+      "label": "Cell current",
+      "status": "assumed"
+    },
+    {
+      "id": "L037",
+      "from": "m-uisense",
+      "to": "m-anode",
+      "kind": "power",
+      "label": "+",
+      "status": "v1"
+    },
+    {
+      "id": "L038",
+      "from": "m-uisense",
+      "to": "m-cathode",
+      "kind": "power",
+      "label": "−",
+      "status": "v1"
+    },
+    {
+      "id": "L039",
+      "from": "m-uisense",
+      "to": "m-esp",
+      "kind": "signal",
+      "label": "U, I",
+      "status": "v1"
+    },
+    {
+      "id": "L040",
+      "from": "m-temp",
+      "to": "m-esp",
+      "kind": "signal",
+      "label": "T",
+      "status": "v1"
+    },
+    {
+      "id": "L041",
+      "from": "m-h2store",
+      "to": "m-esp",
+      "kind": "signal",
+      "label": "Gas volume",
+      "status": "v1"
+    },
+    {
+      "id": "L042",
+      "from": "m-tank",
+      "to": "m-h2store",
+      "kind": "gas",
+      "label": "H₂ → storage",
+      "status": "v1",
+      "fromPort": "h2"
+    },
+    {
+      "id": "L043",
+      "from": "m-tank",
+      "to": "m-o2vent",
+      "kind": "gas",
+      "label": "O₂ → vent",
+      "status": "v1",
+      "fromPort": "o2"
+    },
+    {
+      "id": "L044",
+      "from": "m-magN",
+      "to": "m-tank",
+      "kind": "mech",
+      "label": "Fixture (no electrolyte contact)",
+      "status": "v1"
+    },
+    {
+      "id": "L045",
+      "from": "m-magS",
+      "to": "m-tank",
+      "kind": "mech",
+      "label": "Fixture (no electrolyte contact)",
+      "status": "v1"
+    }
+  ],
+  "cells": [
+    {
+      "id": "cell-power",
+      "name": "Power Electronics",
+      "responsibilities": "Shared 12 V supply chain, protection and feeders, MHD current regulator, emergency stop, wiring.",
+      "subsystems": [
+        "pwr-ac",
+        "pwr-conv",
+        "pwr-reg",
+        "m-pwr"
+      ],
+      "deliverables": [
+        {
+          "text": "Load budget for both installations",
+          "done": false
+        },
+        {
+          "text": "Validated supply schematic and sizing note",
+          "done": false
+        },
+        {
+          "text": "Protection and emergency-stop scheme",
+          "done": false
+        },
+        {
+          "text": "MHD current-regulator design",
+          "done": false
+        }
+      ],
+      "color": "#3987e5",
+      "leader": "",
+      "notes": "Proposed cell. Scope, leader and members to be confirmed by the club."
+    },
+    {
+      "id": "cell-mech",
+      "name": "Mechanical Design & Fabrication",
+      "responsibilities": "Factory platform, conveyor frame, reject bin, parking; MHD tank, electrode supports, diaphragm, gas tubes, magnet fixture (v1 mechanical team).",
+      "subsystems": [
+        "f-conv",
+        "m-cell",
+        "m-mag"
+      ],
+      "deliverables": [
+        {
+          "text": "Factory layout drawing with real dimensions",
+          "done": false
+        },
+        {
+          "text": "Conveyor mechanical design",
+          "done": false
+        },
+        {
+          "text": "Sealed MHD tank with electrode and magnet fixtures",
+          "done": false
+        }
+      ],
+      "color": "#d95926",
+      "leader": "",
+      "notes": "Proposed cell. Scope, leader and members to be confirmed by the club."
+    },
+    {
+      "id": "cell-auto",
+      "name": "Automation & PLC",
+      "responsibilities": "Arduino Opta I/O list and ladder program, presence detection, reject actuator, automated sequences.",
+      "subsystems": [
+        "f-insp",
+        "f-ctrl"
+      ],
+      "deliverables": [
+        {
+          "text": "Opta I/O list",
+          "done": false
+        },
+        {
+          "text": "Ladder program v1 (4 rungs)",
+          "done": false
+        },
+        {
+          "text": "Reject actuator selection",
+          "done": false
+        }
+      ],
+      "color": "#199e70",
+      "leader": "",
+      "notes": "Proposed cell. Scope, leader and members to be confirmed by the club."
+    },
+    {
+      "id": "cell-iot",
+      "name": "Embedded Systems & IoT",
+      "responsibilities": "ESP32 firmware (ESP Power, ESP Conv, robots, MHD node), MQTT topics and payloads, network, sensors (v1 sensors & ESP team).",
+      "subsystems": [
+        "f-ctrl",
+        "m-meas"
+      ],
+      "deliverables": [
+        {
+          "text": "Frozen MQTT topic and payload specification",
+          "done": false
+        },
+        {
+          "text": "ESP Power metering firmware",
+          "done": false
+        },
+        {
+          "text": "MHD measurement node firmware",
+          "done": false
+        }
+      ],
+      "color": "#c98500",
+      "leader": "",
+      "notes": "Proposed cell. Scope, leader and members to be confirmed by the club."
+    },
+    {
+      "id": "cell-robot",
+      "name": "Robotics & Vision",
+      "responsibilities": "Robotic arm kinematics and gripper, mobile robots and navigation, ESP32-CAM inspection method.",
+      "subsystems": [
+        "f-hand",
+        "f-log",
+        "f-insp"
+      ],
+      "deliverables": [
+        {
+          "text": "Arm design (DOF, links, gripper)",
+          "done": false
+        },
+        {
+          "text": "Mobile robot platform and navigation method",
+          "done": false
+        },
+        {
+          "text": "Inspection criteria and decision method",
+          "done": false
+        }
+      ],
+      "color": "#d55181",
+      "leader": "",
+      "notes": "Proposed cell. Scope, leader and members to be confirmed by the club."
+    },
+    {
+      "id": "cell-chem",
+      "name": "Electrochemistry & Safety",
+      "responsibilities": "Electrolyte preparation, electrode materials, H₂ storage, ventilation, shutdown procedure, MHD test protocol (v1 chemistry & safety team).",
+      "subsystems": [
+        "m-cell",
+        "m-gas",
+        "m-safe"
+      ],
+      "deliverables": [
+        {
+          "text": "Risk assessment (H₂, alkaline electrolyte)",
+          "done": false
+        },
+        {
+          "text": "Electrolyte and electrode selection",
+          "done": false
+        },
+        {
+          "text": "Test protocol: magnets ON vs OFF at constant current",
+          "done": false
+        }
+      ],
+      "color": "#0ca30c",
+      "leader": "",
+      "notes": "Proposed cell. Scope, leader and members to be confirmed by the club."
+    },
+    {
+      "id": "cell-soft",
+      "name": "Software & Digital Twin",
+      "responsibilities": "Supervisor Python controller, dashboard, this digital-twin platform and its link to live data.",
+      "subsystems": [
+        "f-ctrl"
+      ],
+      "deliverables": [
+        {
+          "text": "Digital twin v1 (this platform)",
+          "done": false
+        },
+        {
+          "text": "Supervisor controller architecture",
+          "done": false
+        },
+        {
+          "text": "Live MQTT link for the twin",
+          "done": false
+        }
+      ],
+      "color": "#9085e9",
+      "leader": "",
+      "notes": "Proposed cell. Scope, leader and members to be confirmed by the club."
+    }
+  ],
+  "members": [],
+  "tasks": [
+    {
+      "id": "T-PWR-01",
+      "title": "Inventory available power hardware",
+      "cellId": "cell-power",
+      "assigneeId": "",
+      "componentId": "pwr-transformer",
+      "priority": "high",
+      "status": "todo",
+      "start": "2026-11-20",
+      "deadline": "2026-12-05",
+      "expected": "List of parts the club already owns, with their ratings (transformer VA, diode current, capacitor voltage, regulator).",
+      "dependencies": [],
+      "description": "Check what exists before buying anything: transformer, bridge, capacitors, LM338 or equivalent, heatsink, fuse holders.",
+      "progress": 0
+    },
+    {
+      "id": "T-PWR-02",
+      "title": "Load budget for both installations",
+      "cellId": "cell-power",
+      "assigneeId": "",
+      "componentId": "pwr-bus",
+      "priority": "critical",
+      "status": "todo",
+      "start": "2026-11-25",
+      "deadline": "2026-12-15",
+      "expected": "Table of current and power per load, and a decision: one shared 12 V supply or two supplies.",
+      "dependencies": [
+        "T-PWR-01"
+      ],
+      "description": "v1 sizes the supply for 4 A. The MHD cell alone may draw up to 6 A. Decide whether the shared supply is enough.",
+      "progress": 0
+    },
+    {
+      "id": "T-PWR-03",
+      "title": "Validate transformer and filter sizing",
+      "cellId": "cell-power",
+      "assigneeId": "",
+      "componentId": "pwr-c1",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2026-12-15",
+      "deadline": "2027-01-10",
+      "expected": "Calculation note checked against datasheets: VA rating, ripple, minimum regulator input.",
+      "dependencies": [
+        "T-PWR-02"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-PWR-04",
+      "title": "Regulator thermal design",
+      "cellId": "cell-power",
+      "assigneeId": "",
+      "componentId": "pwr-reg",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2026-12-20",
+      "deadline": "2027-01-15",
+      "expected": "Worst-case dissipation and heatsink selection with temperature margin.",
+      "dependencies": [
+        "T-PWR-02"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-PWR-05",
+      "title": "Protection and emergency-stop scheme",
+      "cellId": "cell-power",
+      "assigneeId": "",
+      "componentId": "m-estop",
+      "priority": "critical",
+      "status": "backlog",
+      "start": "2026-12-20",
+      "deadline": "2027-01-20",
+      "expected": "Single-line diagram with fuses per feeder and the MHD emergency stop.",
+      "dependencies": [
+        "T-PWR-02"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-PWR-06",
+      "title": "MHD current regulator topology",
+      "cellId": "cell-power",
+      "assigneeId": "",
+      "componentId": "m-ccreg",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2027-01-05",
+      "deadline": "2027-01-31",
+      "expected": "Chosen topology (linear vs buck CC) with efficiency and dissipation estimate.",
+      "dependencies": [
+        "T-PWR-02"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-MEC-01",
+      "title": "Factory layout drawing with real dimensions",
+      "cellId": "cell-mech",
+      "assigneeId": "",
+      "componentId": "f-platform",
+      "priority": "high",
+      "status": "todo",
+      "start": "2026-11-25",
+      "deadline": "2026-12-12",
+      "expected": "Dimensioned drawing that replaces the provisional proportions of this twin.",
+      "dependencies": [],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-MEC-02",
+      "title": "Conveyor mechanical design",
+      "cellId": "cell-mech",
+      "assigneeId": "",
+      "componentId": "f-conveyor",
+      "priority": "medium",
+      "status": "backlog",
+      "start": "2026-12-12",
+      "deadline": "2027-01-15",
+      "expected": "Belt, rollers, motor mount and frame drawings.",
+      "dependencies": [
+        "T-MEC-01"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-MEC-03",
+      "title": "Sealed tank, electrode and diaphragm mounting",
+      "cellId": "cell-mech",
+      "assigneeId": "",
+      "componentId": "m-tank",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2026-12-15",
+      "deadline": "2027-01-20",
+      "expected": "Leak-tested tank drawing with electrode holders and diaphragm frame.",
+      "dependencies": [
+        "T-CHM-02"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-MEC-04",
+      "title": "Magnet fixture (S front, N back)",
+      "cellId": "cell-mech",
+      "assigneeId": "",
+      "componentId": "m-magN",
+      "priority": "medium",
+      "status": "backlog",
+      "start": "2027-01-05",
+      "deadline": "2027-01-25",
+      "expected": "Fixture holding the magnets close to the tank, never touching the electrolyte; removable for the OFF test.",
+      "dependencies": [
+        "T-MEC-03"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-AUT-01",
+      "title": "Arduino Opta I/O list",
+      "cellId": "cell-auto",
+      "assigneeId": "",
+      "componentId": "f-opta",
+      "priority": "high",
+      "status": "todo",
+      "start": "2026-11-25",
+      "deadline": "2026-12-15",
+      "expected": "I/O table: sensors, conveyor, reject actuator, arm signals. Clarifies the Opta / ESP Conv split.",
+      "dependencies": [],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-AUT-02",
+      "title": "Select reject actuator",
+      "cellId": "cell-auto",
+      "assigneeId": "",
+      "componentId": "f-reject",
+      "priority": "medium",
+      "status": "backlog",
+      "start": "2026-12-15",
+      "deadline": "2027-01-10",
+      "expected": "Actuator type, stroke, force and driver chosen.",
+      "dependencies": [
+        "T-AUT-01"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-AUT-03",
+      "title": "Ladder program v1 (4 rungs)",
+      "cellId": "cell-auto",
+      "assigneeId": "",
+      "componentId": "f-opta",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2027-01-10",
+      "deadline": "2027-02-05",
+      "expected": "Ladder program implementing Convoyeur, Scan caméra, Vérin rejet and Bras, tested on the bench.",
+      "dependencies": [
+        "T-AUT-01",
+        "T-AUT-02"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-IOT-01",
+      "title": "Freeze MQTT topics and payloads",
+      "cellId": "cell-iot",
+      "assigneeId": "",
+      "componentId": "f-pc",
+      "priority": "high",
+      "status": "todo",
+      "start": "2026-11-25",
+      "deadline": "2026-12-20",
+      "expected": "Specification of every topic used in v1 (usine/…) with payload schema, QoS and publisher/subscriber.",
+      "dependencies": [],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-IOT-02",
+      "title": "ESP Power metering firmware",
+      "cellId": "cell-iot",
+      "assigneeId": "",
+      "componentId": "pwr-esp",
+      "priority": "medium",
+      "status": "backlog",
+      "start": "2027-01-05",
+      "deadline": "2027-01-31",
+      "expected": "Calibrated U/I/P publication on usine/power.",
+      "dependencies": [
+        "T-IOT-01",
+        "T-PWR-02"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-IOT-03",
+      "title": "ESP32-CAM capture pipeline",
+      "cellId": "cell-iot",
+      "assigneeId": "",
+      "componentId": "f-cam",
+      "priority": "medium",
+      "status": "backlog",
+      "start": "2027-01-05",
+      "deadline": "2027-02-10",
+      "expected": "Image capture on trigger and transfer to where the analysis runs.",
+      "dependencies": [
+        "T-IOT-01",
+        "T-ROB-02"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-IOT-04",
+      "title": "MHD measurement node: U, I, T, gas volume",
+      "cellId": "cell-iot",
+      "assigneeId": "",
+      "componentId": "m-esp",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2027-01-05",
+      "deadline": "2027-02-15",
+      "expected": "ESP32 node logging calibrated measurements; data path independent of the factory process.",
+      "dependencies": [
+        "T-IOT-01",
+        "T-CHM-04"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-ROB-01",
+      "title": "Mobile robot platform and navigation method",
+      "cellId": "cell-robot",
+      "assigneeId": "",
+      "componentId": "f-r1",
+      "priority": "high",
+      "status": "todo",
+      "start": "2026-12-01",
+      "deadline": "2027-01-15",
+      "expected": "Chassis, drive, battery and lane-guidance method chosen for R1 and R2.",
+      "dependencies": [],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-ROB-02",
+      "title": "Inspection criteria and decision method",
+      "cellId": "cell-robot",
+      "assigneeId": "",
+      "componentId": "f-cam",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2026-12-10",
+      "deadline": "2027-01-31",
+      "expected": "What makes a box \"rejected\", and how it is detected. Replaces the random 15 % of v1.",
+      "dependencies": [],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-ROB-03",
+      "title": "Robotic arm design (DOF, links, gripper)",
+      "cellId": "cell-robot",
+      "assigneeId": "",
+      "componentId": "f-arm",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2026-12-10",
+      "deadline": "2027-01-31",
+      "expected": "Arm specification and kinematic model reachable from conveyor end to both robots.",
+      "dependencies": [
+        "T-MEC-01"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-ROB-04",
+      "title": "Arm-to-robot handover sequence",
+      "cellId": "cell-robot",
+      "assigneeId": "",
+      "componentId": "f-arm",
+      "priority": "medium",
+      "status": "backlog",
+      "start": "2027-02-01",
+      "deadline": "2027-02-25",
+      "expected": "Tested sequence: pick, place on ready robot, dispatch, return.",
+      "dependencies": [
+        "T-ROB-03",
+        "T-ROB-01",
+        "T-AUT-03"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-CHM-01",
+      "title": "Safety risk assessment (H₂, alkaline electrolyte)",
+      "cellId": "cell-chem",
+      "assigneeId": "",
+      "componentId": "m-hood",
+      "priority": "critical",
+      "status": "todo",
+      "start": "2026-11-20",
+      "deadline": "2026-12-10",
+      "expected": "Written risk assessment: H₂ 4–75 % flammability, ventilation, no ignition sources, PPE, spill and shutdown procedure.",
+      "dependencies": [],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-CHM-02",
+      "title": "Electrolyte and electrode selection",
+      "cellId": "cell-chem",
+      "assigneeId": "",
+      "componentId": "m-electrolyte",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2026-12-10",
+      "deadline": "2027-01-10",
+      "expected": "KOH or NaOH, concentration, electrode material and area chosen.",
+      "dependencies": [
+        "T-CHM-01"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-CHM-03",
+      "title": "Test protocol: magnets ON vs OFF",
+      "cellId": "cell-chem",
+      "assigneeId": "",
+      "componentId": "m-magS",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2027-01-05",
+      "deadline": "2027-01-31",
+      "expected": "Protocol at constant current: measure U with and without magnets, repeated runs, temperature recorded, uncertainty estimated.",
+      "dependencies": [
+        "T-CHM-02"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-CHM-04",
+      "title": "Gas collection and volume measurement method",
+      "cellId": "cell-chem",
+      "assigneeId": "",
+      "componentId": "m-h2store",
+      "priority": "medium",
+      "status": "backlog",
+      "start": "2027-01-05",
+      "deadline": "2027-01-31",
+      "expected": "Method to measure H₂ volume (and compare with Faraday's law).",
+      "dependencies": [
+        "T-CHM-01"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-SW-01",
+      "title": "Review digital twin v1 with all cells",
+      "cellId": "cell-soft",
+      "assigneeId": "",
+      "componentId": "f-pc",
+      "priority": "medium",
+      "status": "doing",
+      "start": "2026-11-17",
+      "deadline": "2026-12-05",
+      "expected": "Each cell corrects its components, assumptions and tasks in this platform.",
+      "dependencies": [],
+      "description": "",
+      "progress": 20
+    },
+    {
+      "id": "T-SW-02",
+      "title": "Supervisor controller architecture",
+      "cellId": "cell-soft",
+      "assigneeId": "",
+      "componentId": "f-pc",
+      "priority": "high",
+      "status": "backlog",
+      "start": "2026-12-15",
+      "deadline": "2027-01-31",
+      "expected": "Python controller structure: MQTT client, state machines for arm and robots, logging.",
+      "dependencies": [
+        "T-IOT-01"
+      ],
+      "description": "",
+      "progress": 0
+    },
+    {
+      "id": "T-SW-03",
+      "title": "Connect the twin to live MQTT data",
+      "cellId": "cell-soft",
+      "assigneeId": "",
+      "componentId": "f-pc",
+      "priority": "medium",
+      "status": "backlog",
+      "start": "2027-02-01",
+      "deadline": "2027-03-06",
+      "expected": "Twin reads real measurements through an MQTT-over-WebSocket bridge, clearly marked LIVE.",
+      "dependencies": [
+        "T-SW-02",
+        "T-IOT-02"
+      ],
+      "description": "",
+      "progress": 0
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "Twin v1 reviewed by all cells",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "M2",
+      "title": "Design freeze — both installations",
+      "date": "2027-01-31"
+    },
+    {
+      "id": "M3",
+      "title": "Subsystem tests complete",
+      "date": "2027-02-28"
+    },
+    {
+      "id": "M4",
+      "title": "Integrated demonstration (target)",
+      "date": "2027-03-26"
+    }
+  ],
+  "measurements": []
+}

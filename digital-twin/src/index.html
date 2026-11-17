@@ -1,0 +1,106 @@
+<!--HEAD-->
+<title>Club Engineering Twin</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Interactive 3D digital twin of the club's Smart Mini-Factory and MHD Electrolysis Cell, with engineering-cell organisation, tasks and documentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>/*CSS*/</style>
+<!--BODY-->
+<div id="app" class="app" data-mode="present" data-route="twin">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 22h6v-6H8zM18 22h6V10h-6z" fill="currentColor"/><path d="M8 12l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <div class="brand-text">
+        <div class="brand-name" id="projName">Club Engineering Project</div>
+        <div class="brand-sub" id="projSub">Digital twin · v1</div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Main views">
+      <a class="tab" href="#twin" data-route="twin"><span class="t-long">3D twin</span><span class="t-short">3D</span></a>
+      <a class="tab" href="#dashboard" data-route="org"><span class="t-long">Organization</span><span class="t-short">Team</span></a>
+      <a class="tab" href="#docs" data-route="docs">Docs</a>
+    </nav>
+    <div class="top-actions">
+      <div class="seg" role="group" aria-label="Mode">
+        <button type="button" class="seg-btn" data-mode-btn="present" aria-pressed="true">Present</button>
+        <button type="button" class="seg-btn" data-mode-btn="edit" aria-pressed="false">Edit</button>
+      </div>
+      <span id="saveState" class="save-state" title="Changes are saved in this browser">Saved</span>
+      <button type="button" id="menuBtn" class="icon-btn" aria-label="Project menu" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ============================== 3D TWIN ============================== -->
+    <section id="view-twin" class="view view-twin" data-sheet="">
+      <aside id="explorer" class="panel explorer sheet" aria-label="Explorer"></aside>
+      <div class="stage" id="stage">
+        <div id="canvasHost" class="canvas-host"></div>
+        <div class="hud hud-tl">
+          <div class="views" role="group" aria-label="Camera views">
+            <button type="button" class="chip-btn" data-view="global">Global</button>
+            <button type="button" class="chip-btn" data-view="power">Shared supply</button>
+            <button type="button" class="chip-btn" data-view="factory">Mini-factory</button>
+            <button type="button" class="chip-btn" data-view="mhd">MHD cell</button>
+          </div>
+          <div id="alertPill" class="alert-pill" hidden></div>
+        </div>
+        <div class="hud hud-tr">
+          <button type="button" class="chip-btn" id="tourBtn">Guided tour</button>
+          <button type="button" class="chip-btn" id="layersBtn" aria-expanded="false">Layers</button>
+          <div id="layersPop" class="pop" hidden></div>
+        </div>
+        <div class="hud hud-bl">
+          <div class="legend-mini" id="legendMini"></div>
+        </div>
+        <div id="editBar" class="edit-bar" hidden></div>
+        <div id="tourCard" class="tour-card" hidden></div>
+        <div id="hoverTip" class="hover-tip" hidden></div>
+      </div>
+      <aside id="inspector" class="panel inspector sheet" aria-label="Information panel"></aside>
+      <section id="dock" class="dock sheet" aria-label="Simulation"></section>
+      <nav class="mobile-nav" aria-label="Panels">
+        <button type="button" data-sheet-btn="explorer">Explore</button>
+        <button type="button" data-sheet-btn="inspector">Info</button>
+        <button type="button" data-sheet-btn="dock">Simulate</button>
+      </nav>
+    </section>
+
+    <!-- ============================== ORGANIZATION ============================== -->
+    <section id="view-org" class="view view-org" hidden>
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Club organisation</p>
+            <h1 class="page-title">Engineering cells &amp; tasks</h1>
+          </div>
+          <nav class="subtabs" aria-label="Organisation views">
+            <a href="#dashboard" data-sub="dashboard">Dashboard</a>
+            <a href="#kanban" data-sub="kanban">Kanban</a>
+            <a href="#timeline" data-sub="timeline">Timeline</a>
+            <a href="#cells" data-sub="cells">Cells</a>
+            <a href="#members" data-sub="members">Members</a>
+          </nav>
+        </div>
+        <div id="orgBody" class="org-body"></div>
+      </div>
+    </section>
+
+    <!-- ============================== DOCS ============================== -->
+    <section id="view-docs" class="view view-docs" hidden>
+      <div class="page docs-page">
+        <nav id="docsToc" class="docs-toc" aria-label="Documents"></nav>
+        <article id="docsBody" class="docs-body"></article>
+      </div>
+    </section>
+  </main>
+
+  <div id="menuPop" class="pop menu-pop" hidden></div>
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="bootError" class="boot-error" hidden></div>
+</div>
+<script>/*JS*/</script>

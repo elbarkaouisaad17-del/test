@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-17T23:06:18.959Z",
+  "passed": 31,
+  "total": 31,
+  "results": [
+    {
+      "name": "App loads and boots",
+      "ok": true,
+      "detail": "4685 ms to first frame (software WebGL)"
+    },
+    {
+      "name": "All components built in 3D",
+      "ok": true,
+      "detail": "47/47 objects"
+    },
+    {
+      "name": "Connections rendered",
+      "ok": true,
+      "detail": "45/45"
+    },
+    {
+      "name": "Camera rotate / zoom / view presets",
+      "ok": true,
+      "detail": "camera moved 12.88 m"
+    },
+    {
+      "name": "Click on an object selects exactly that component",
+      "ok": true,
+      "detail": "clicked f-opta, selected f-opta"
+    },
+    {
+      "name": "Information panel shows all required sections",
+      "ok": true,
+      "detail": "name, function, principle, specs, connections, subsystem, cell, status, tasks, docs"
+    },
+    {
+      "name": "Unknown values marked TO BE DEFINED / VALIDATED",
+      "ok": true,
+      "detail": "camera decision flagged as random (v1)"
+    },
+    {
+      "name": "Mini-factory and MHD cell have no direct connection",
+      "ok": true,
+      "detail": "direct links 0; every cross-installation link goes through the shared supply"
+    },
+    {
+      "name": "Factory sequence advances (60 s simulated)",
+      "ok": true,
+      "detail": "produced 5 → 22, delivered 1 → 15"
+    },
+    {
+      "name": "MHD Faraday rate correct (7.61 mL/min per A)",
+      "ok": true,
+      "detail": "2 A → 15.21 mL/min"
+    },
+    {
+      "name": "Power chain reacts to mains sag",
+      "ok": true,
+      "detail": "170 V mains → bus 8.14 V"
+    },
+    {
+      "name": "Simulated values carry model-class tags",
+      "ok": true,
+      "detail": "cell voltage explicitly not modelled"
+    },
+    {
+      "name": "Rename a component",
+      "ok": true,
+      "detail": "Reject bin (renamed in test)"
+    },
+    {
+      "name": "Move an object in 3D (position edit)",
+      "ok": true,
+      "detail": "x -0.36 → -0.2"
+    },
+    {
+      "name": "Add a specification row",
+      "ok": true,
+      "detail": "3 rows"
+    },
+    {
+      "name": "Add a component",
+      "ok": true,
+      "detail": "c-mwlavabjl01c1"
+    },
+    {
+      "name": "Create a connection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Delete a component, then undo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Create a subsystem",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Create a task",
+      "ok": true,
+      "detail": "T-POW-01"
+    },
+    {
+      "name": "Move a task on the Kanban board",
+      "ok": true,
+      "detail": "backlog → todo"
+    },
+    {
+      "name": "Create an engineering cell",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Add a member",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Timeline renders with milestones",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Docs and live inventory render",
+      "ok": true,
+      "detail": "3622 characters in the roadmap document"
+    },
+    {
+      "name": "Changes persist after reload (local storage)",
+      "ok": true,
+      "detail": "{\"name\":\"Reject bin (renamed in test)\",\"sensor\":true,\"task\":true,\"member\":1,\"restored\":true}"
+    },
+    {
+      "name": "Project export produces valid JSON",
+      "ok": true,
+      "detail": "85 KB"
+    },
+    {
+      "name": "Mobile: no horizontal page overflow",
+      "ok": true,
+      "detail": "overflow 0px at 390px"
+    },
+    {
+      "name": "Mobile: selecting opens the information sheet",
+      "ok": true,
+      "detail": "inspector"
+    },
+    {
+      "name": "Mobile: organisation page fits the screen",
+      "ok": true,
+      "detail": "overflow 0px"
+    },
+    {
+      "name": "No JavaScript errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
